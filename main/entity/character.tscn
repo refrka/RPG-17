@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ur42lmnm57hd"]
+
+[ext_resource type="Script" uid="uid://0c8xd1i3skqc" path="res://main/entity/character.gd" id="1_ksjp5"]
+[ext_resource type="Script" uid="uid://cw7sawk05u5hu" path="res://main/component/movement_component.gd" id="2_f5fle"]
+
+[node name="Character" type="CharacterBody3D" unique_id=1083483076 node_paths=PackedStringArray("component_root")]
+collision_layer = 3
+collision_mask = 16
+script = ExtResource("1_ksjp5")
+component_root = NodePath("ComponentRoot")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1268247313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+billboard = 1
+texture_filter = 0
+
+[node name="ComponentRoot" type="Node" parent="." unique_id=130128886]
+
+[node name="MovementComponent" type="Node" parent="ComponentRoot" unique_id=1026243492]
+script = ExtResource("2_f5fle")

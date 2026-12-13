@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bjo6b2b4e3ddr"]
+
+[ext_resource type="Texture2D" uid="uid://dujpq1a30c80a" path="res://textures/debug/terrain_grid.png" id="1_pq8q7"]
+[ext_resource type="PackedScene" uid="uid://c5r6gvthirf4v" path="res://main/entity/player.tscn" id="1_pyidc"]
+[ext_resource type="Script" uid="uid://datf0q6yo85xi" path="res://root.gd" id="1_vvh5c"]
+[ext_resource type="Script" uid="uid://cm2765w6riar" path="res://main/system/input_config.gd" id="2_28aoi"]
+
+[sub_resource type="Resource" id="Resource_vvh5c"]
+script = ExtResource("2_28aoi")
+game_state = 1
+allowed_actions = Array[StringName]([&"move_left", &"move_right", &"move_up", &"move_down", &"action", &"jump"])
+metadata/_custom_type_script = "uid://cm2765w6riar"
+
+[sub_resource type="Environment" id="Environment_aajxx"]
+background_mode = 1
+background_color = Color(0.099985994, 0.099985994, 0.099985994, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vho56"]
+size = Vector3(320, 10, 320)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_huihk"]
+albedo_color = Color(0.54, 0.37260002, 0.54, 1)
+albedo_texture = ExtResource("1_pq8q7")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_bg5s2"]
+lightmap_size_hint = Vector2i(3004, 1606)
+material = SubResource("StandardMaterial3D_huihk")
+size = Vector3(320, 10, 320)
+
+[node name="Root" type="Node" unique_id=184340037 node_paths=PackedStringArray("scene_root")]
+script = ExtResource("1_vvh5c")
+input_configs = Array[ExtResource("2_28aoi")]([SubResource("Resource_vvh5c")])
+scene_root = NodePath("Node3D")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=612414174]
+environment = SubResource("Environment_aajxx")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=2132927901]
+
+[node name="Player" parent="Node3D" unique_id=1083483076 instance=ExtResource("1_pyidc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.446571, 0)
+
+[node name="Sprite3D" parent="Node3D/Player" index="0" unique_id=1268247313]
+billboard = 1
+
+[node name="Node3D2" type="Node3D" parent="." unique_id=1343832183]
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="Node3D2" unique_id=2071188133]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D2/StaticBody3D3" unique_id=542203874]
+shape = SubResource("BoxShape3D_vho56")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2/StaticBody3D3" unique_id=1041210182]
+mesh = SubResource("BoxMesh_bg5s2")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="Node3D2" unique_id=2056105391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74, -10, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D2/StaticBody3D4" unique_id=695045090]
+shape = SubResource("BoxShape3D_vho56")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2/StaticBody3D4" unique_id=1948873799]
+mesh = SubResource("BoxMesh_bg5s2")
+
+[node name="Node3D3" type="Node3D" parent="." unique_id=571522324]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.7834752, 0.6214224, 0, -0.62142247, 0.7834751, 0, 5, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Node3D3" unique_id=766675219]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, -1.7881393e-07, 0, 1.4901161e-07, 1.0000002, 0, 11.030767, 12.148211)
+shadow_enabled = true
+directional_shadow_max_distance = 16.0
+
+[editable path="Node3D/Player"]
